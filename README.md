@@ -1,1 +1,81 @@
 # Tiffin
+
+## What I cut and why
+
+This demo covers choosing a home kitchen and starting a simulated membership. Ordering, slot booking and payment processing are outside the four-hour scope. Members can read delivery windows. The Pune catalog is curated, so browsing works without GPS, an account or a network connection.
+
+## Build and install
+
+Tiffin is one Kotlin/Compose application module with minimum SDK 24. Use Android Studio with Android SDK Platform 37 and its bundled JDK 25, or point `JAVA_HOME` at a JDK 25 installation. The Gradle wrapper pins Gradle 9.6.0. The first build needs internet access to download dependencies.
+
+```powershell
+.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.nachiket.tiffin/.MainActivity
+```
+
+On macOS or Linux use `./gradlew` for the same tasks. With a USB-debugging device or emulator attached, run `:app:connectedDebugAndroidTest` using the wrapper to execute the instrumented tests. Select the intended device with `ANDROID_SERIAL` when multiple devices are available.
+
+## What to try
+
+1. Start from a fresh test installation. Browse the 12 kitchens, open a kitchen, and read its two-day menu preview. Tap **Subscribe**, then press system Back to return to that kitchen.
+2. Force-stop the app using `adb shell am force-stop com.nachiket.tiffin`, then launch it from the app drawer. Repeat once. The third cold process start automatically opens the offer. Rotation and returning to an existing process leave the counter unchanged.
+3. Tap **Close** and continue browsing. Subsequent launches stay on the catalog. An unpaid **Subscribe** tap can still open the offer.
+4. Tap **Start ₹1 trial**. The screen discloses ₹1 now and ₹249 per month beginning on the named local date 24 elapsed hours later. This purchase is simulated. After confirmation, open the full weekly menu and delivery slots. Force-stop and relaunch to verify membership persistence.
+
+**Assumptions sent for clarification.** A launch means the first visible app entry in a new process. The third-launch offer is dismissible with Close or Back. Membership belongs to this app installation. The catalog’s full seven-day menu and delivery windows unlock immediately on successful trial confirmation.
+
+## Implementation
+
+The catalog lives in `app/src/main/assets/kitchens.json`. Each entry references a local WebP food photo. The repository reads assets on an I/O dispatcher. The list can resolve to content, empty or retryable error. A missing photo shows the cook’s initial. The ViewModel owns navigation and exposes immutable state. Android saved state holds the selected kitchen and offer source. Preferences DataStore stores the cold-start count and purchase timestamp. Purchase confirmation writes to disk before the UI unlocks.
+
+The single interface in `analytics.kt` logs four funnel moments through the `TiffinAnalytics` Logcat tag. `kitchen_opened` measures browsing intent, `subscribe_tapped` measures explicit interest, `paywall_viewed` identifies automatic and manual impressions, and `trial_started` records a successfully persisted purchase.
+
+## Task 2 · Review of the generated list
+
+| Problem | Consequence and correction |
+|---|---|
+| A fresh, ordinary mutable list is allocated during composition. | Compose cannot observe its mutations, so the user can see a blank list or lose loaded rows on recomposition. Render immutable state owned by a ViewModel. |
+| The effect uses the mutable result list as its key. | Loading is coupled to composition and mutable contents. A redraw can replace the key and trigger more work. Load once in the ViewModel and retry on an explicit action. |
+| The URL read blocks the UI dispatcher and has no failure path. | A slow or failed read can freeze or crash the list. Put I/O in the repository and expose loading, content, empty and retryable error states. |
+| A service credential is embedded in the client and placed in a URL. | Anyone with the APK or URL logs could recover it and incur charges. Remove it, rotate an exposed real key, and keep privileged credentials on a server when a service is needed. This app reads its local catalog. |
+
+A corrected list entry point using this project’s types:
+
+```kotlin
+@Composable
+fun CatalogRoute(vm: KitchenViewModel) {
+    val ui by vm.state.collectAsState()
+    val listState = rememberLazyListState()
+    val screen = Modifier.fillMaxSize()
+    when {
+        ui.loading -> StatusScreen(screen, "Opening the kitchens…", loading = true)
+        ui.loadError -> StatusScreen(screen, "Couldn’t open the kitchen list", action = vm::load)
+        ui.kitchens.isEmpty() -> StatusScreen(screen, "No kitchens available")
+        else -> KitchenList(screen, ui.kitchens, listState, vm::openKitchen)
+    }
+}
+```
+
+## Task 3 · Release note
+
+Before publishing, install the release candidate on an API 24 compact phone emulator and the Realme RMX3987 running Android 16. Check cold launches one through four, both dismissal paths, rotation on each screen, background process death, airplane mode and large text. Confirm trial pricing around midnight and a daylight-saving transition. Complete a purchase, force-stop, and reopen a kitchen to inspect its menu and slots.
+
+The highest-impact regression is a paying user seeing another purchase prompt after a restart. For a production release, run a scheduled purchase-and-relaunch smoke test and alert if it sees the offer or loses the entitlement. The shipped demo records events locally. In production, also monitor paywall impressions following a confirmed purchase for the same entitled installation.
+
+At 11 pm, halt the staged rollout, reproduce the failure against a copy of the affected state, and ship the last known-good logic with a higher version code. Verify that the update preserves an existing purchase before resuming rollout.
+
+Next, in order: (1) integrate verified Play Billing, (2) restore purchases on reinstall and across devices, and (3) implement delivery-slot booking.
+
+## Task 4 · AI use
+
+Codex generated essentially all new application and test code, with Android Studio providing the starter project. The kitchen photos were AI-generated for this demo. Nachiket selected the local asset approach, supplied the product assumptions and chose the physical test device.
+
+The execution prompt, verbatim:
+
+> Go ahead and build Tiffin as planned, install it on my Realme over USB, and test everything end to end, including the third-launch paywall and purchase persistence.
+
+An actual mistake appeared in the first Realme screenshot: the app used a light background, but the system followed its dark-mode preference and drew pale status icons. Inspection of the device screenshot exposed the low contrast. The Activity now requests dark system-bar icons for its light surface.
+
+No feature in this checkout is attributed to hand-written candidate code. The candidate’s own scope decisions and clarification to the reviewer are reflected above.
+
