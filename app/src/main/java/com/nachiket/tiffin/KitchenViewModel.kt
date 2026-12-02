@@ -23,14 +23,16 @@ class KitchenViewModel(app: Application, private val saved: SavedStateHandle) : 
     private val mutableState = MutableStateFlow(KitchenUi())
     val state = mutableState.asStateFlow()
 
+    private var session: Session? = null
+
     init { load() }
 
     fun load() {
         mutableState.update { it.copy(loading = true, loadError = false) }
         viewModelScope.launch {
             try {
+                val membership = session ?: Membership.enter(getApplication()).also { session = it }
                 val kitchens = repository.load()
-                val membership = Membership.enter(getApplication())
                 val selection = saved.get<String>("kitchen")?.takeIf { id -> kitchens.any { it.id == id } }
                 val savedWall = saved.get<String>("wall")
                 val wall = when {
@@ -40,7 +42,7 @@ class KitchenViewModel(app: Application, private val saved: SavedStateHandle) : 
                     else -> null
                 }
                 saved["wall"] = wall
-                val quote = saved.get<Long>("quote") ?: System.currentTimeMillis()
+                val quote = if (savedWall != null) saved.get<Long>("quote") ?: System.currentTimeMillis() else System.currentTimeMillis()
                 saved["quote"] = quote
                 mutableState.value = KitchenUi(loading = false, kitchens = kitchens, selected = selection,
                     paywall = wall, quote = quote, purchasedAt = membership.purchasedAt)
