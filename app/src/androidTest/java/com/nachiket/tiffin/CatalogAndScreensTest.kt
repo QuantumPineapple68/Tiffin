@@ -57,7 +57,7 @@ class CatalogAndScreensTest {
         }
         compose.onNodeWithText(kitchens.first().name).performClick()
         compose.onNodeWithText("Subscribe").performClick()
-        compose.onNodeWithText("Close  ×").performClick()
+        compose.onNodeWithContentDescription("Close").performClick()
         compose.onNodeWithText("Subscribe").performClick()
         compose.onNodeWithText("Start ₹1 trial").performScrollTo().performClick()
         compose.onNodeWithText("Membership active  ·  Full menu unlocked").assertIsDisplayed()

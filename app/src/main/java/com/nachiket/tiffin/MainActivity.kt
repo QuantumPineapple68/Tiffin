@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
                     when {
                         ui.loading -> StatusScreen(screen, "Opening the kitchens…", loading = true)
                         ui.loadError -> StatusScreen(screen, "Couldn’t open the kitchen list", action = vm::load)
-                        ui.paywall != null -> Paywall(screen, ui, vm::back, vm::purchase)
+                        ui.paywall != null -> Paywall(Modifier.fillMaxSize(), ui, vm::back, vm::purchase)
                         kitchen != null -> KitchenDetail(screen, kitchen, ui.purchasedAt, vm::back, vm::subscribe)
                         ui.kitchens.isEmpty() -> StatusScreen(screen, "No kitchens available")
                         else -> KitchenList(screen, ui.kitchens, list, vm::openKitchen)

@@ -169,33 +169,6 @@ internal fun KitchenDetail(modifier: Modifier, kitchen: Kitchen, paidAt: Long?, 
 }
 
 @Composable
-internal fun Paywall(modifier: Modifier, ui: KitchenUi, close: () -> Unit, purchase: () -> Unit) {
-    Column(modifier.verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Text("tiffin.", fontFamily = Serif, fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Leaf)
-            TextButton(enabled = !ui.buying, onClick = close) { Text("Close  ×") }
-        }
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Leaf).padding(22.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Kicker("Tiffin membership", Color(0xFFE6D5A5))
-            Text("A week of home cooking", color = Color.White, fontFamily = Serif, fontSize = 37.sp, lineHeight = 41.sp)
-            Text("Explore seven days of dishes and see each kitchen’s delivery slots.", color = Color(0xFFE3EDE4))
-        }
-        Heading("How the trial works")
-        Kicker("Today")
-        Text("₹1 is charged now for your 24-hour trial.", fontSize = 17.sp, color = Ink)
-        HorizontalDivider(color = Rule)
-        Kicker("After 24 hours")
-        Text("On ${chargeDate(ui.quote)}, your monthly plan starts automatically at ₹249 per month.", fontSize = 17.sp, color = Ink)
-        ui.purchaseMessage?.let { Text(it, color = Leaf) }
-        Action(if (ui.buying) "Saving…" else "Start ₹1 trial", !ui.buying, purchase)
-        Text("Demo purchase. No money will be collected.", color = Muted, fontSize = 13.sp)
-        Spacer(Modifier.height(8.dp))
-    }
-}
-
-@Composable
 internal fun StatusScreen(modifier: Modifier, title: String, loading: Boolean = false, action: (() -> Unit)? = null) {
     Box(modifier.padding(24.dp), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
