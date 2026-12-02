@@ -154,7 +154,7 @@ private fun Hero(modifier: Modifier) {
         val titleSize = (32 downTo 16).firstOrNull { size ->
             measure.measure("Home-Cooked", TextStyle(fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, fontSize = size.sp),
-                softWrap = false).size.width <= textPixels
+                softWrap = false).size.width <= textPixels * .88f
         } ?: 16
         val picture = photo
         if (picture != null) Image(picture, null, Modifier.align(Alignment.CenterEnd).fillMaxWidth(1f - textFraction).heightIn(max = 238.dp),
@@ -164,7 +164,7 @@ private fun Hero(modifier: Modifier) {
                 .padding(horizontal = 9.dp, vertical = 3.dp), color = Ivory, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             Text("A Week of\nHome-Cooked\nGoodness", fontFamily = FontFamily.Serif, fontStyle = FontStyle.Italic,
                 fontWeight = FontWeight.Bold, color = Ivory, fontSize = titleSize.sp,
-                lineHeight = (titleSize + 3).sp)
+                lineHeight = (titleSize + 3).sp, letterSpacing = 0.sp, softWrap = false)
             Text("Discover a full week of fresh meals from home kitchens near you.", color = Ivory, fontSize = 14.sp, lineHeight = 18.sp)
         }
     }
