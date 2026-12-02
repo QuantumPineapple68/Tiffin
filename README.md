@@ -6,7 +6,7 @@ This demo covers choosing a home kitchen and starting a simulated membership. Or
 
 ## Install the tested build
 
-[Download the debug APK](https://github.com/QuantumPineapple68/Tiffin/releases/download/v1.0-demo/tiffin-debug.apk) · [Watch the 52-second Realme demo](https://github.com/QuantumPineapple68/Tiffin/releases/download/v1.0-demo/tiffin-realme-demo.mp4)
+[Download the debug APK](https://raw.githubusercontent.com/QuantumPineapple68/Tiffin/demo-downloads/tiffin-debug.apk) · [Watch the 52-second Realme demo](https://raw.githubusercontent.com/QuantumPineapple68/Tiffin/demo-downloads/tiffin-realme-demo.mp4)
 
 <img src="docs/realme-paywall.webp" alt="Tiffin trial screen on the Realme, with the steel lunch carrier and dated pricing timeline" width="270">
 
