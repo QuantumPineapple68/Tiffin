@@ -4,6 +4,12 @@
 
 This demo covers choosing a home kitchen and starting a simulated membership. Ordering, slot booking and payment processing are outside the four-hour scope. Members can read delivery windows. The Pune catalog is curated, so browsing works without GPS, an account or a network connection.
 
+## Install the tested build
+
+[Download the debug APK](https://github.com/QuantumPineapple68/Tiffin/releases/download/v1.0-demo/tiffin-debug.apk) · [Watch the 52-second Realme demo](https://github.com/QuantumPineapple68/Tiffin/releases/download/v1.0-demo/tiffin-realme-demo.mp4)
+
+<img src="docs/realme-paywall.webp" alt="Tiffin trial screen on the Realme, with the steel lunch carrier and dated pricing timeline" width="270">
+
 ## Build and install
 
 Tiffin is one Kotlin/Compose application module with minimum SDK 24. Use Android Studio with Android SDK Platform 37 and its bundled JDK 25, or point `JAVA_HOME` at a JDK 25 installation. The Gradle wrapper pins Gradle 9.6.0. The first build needs internet access to download dependencies.
@@ -24,6 +30,15 @@ On macOS or Linux use `./gradlew` for the same tasks. With a USB-debugging devic
 4. Tap **Start ₹1 trial**. The screen discloses ₹1 now and ₹249 per month beginning on the named local date 24 elapsed hours later. This purchase is simulated. After confirmation, open the full weekly menu and delivery slots. Force-stop and relaunch to verify membership persistence.
 
 **Assumptions sent for clarification.** A launch means the first visible app entry in a new process. The third-launch offer is dismissible with Close or Back. Membership belongs to this app installation. The catalog’s full seven-day menu and delivery windows unlock immediately on successful trial confirmation.
+
+## Verified on 2 December 2026
+
+- A clean checkout built the debug APK and passed the three unit tests and Android lint. Lint reported warnings about template resources, labels and available dependency updates.
+- All three instrumented tests passed on the physical Realme RMX3987 (Android 16, API 36) and the compact Android 7.0 emulator (API 24).
+- On the Realme, rotation and background/foreground preserved launch one. Background process death restored the selected kitchen on launch two. Launch three opened the offer automatically. Close returned to browsing. On launch four, Subscribe reopened the offer and confirmation unlocked membership.
+- The purchase timestamp remained identical after a force-stop and launch five. The seven-day menu and delivery slots were available. Launch six worked in airplane mode at 150% text scale. The original device settings were restored.
+- On API 24, two rapid confirmation taps produced exactly one purchase event. A purchase made on launch one suppressed the automatic offer on launch three.
+- The published APK matches the installed Realme package. SHA-256: `f197603b81cff29b29a32bb571db990e0d5d1c13ada702f58c9f77484c825da1`.
 
 ## Implementation
 
