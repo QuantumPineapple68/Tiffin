@@ -1,0 +1,290 @@
+[
+  {
+    "id": "asha",
+    "name": "Asha’s Chapati Ghar",
+    "cuisine": "Maharashtrian",
+    "cook": "Asha",
+    "area": "Kothrud",
+    "price": 85,
+    "rating": 4.9,
+    "veg": true,
+    "image": "images/asha.webp",
+    "menu": [
+      "Pithla & bhakri",
+      "Matki usal",
+      "Bharli vangi",
+      "Varan bhaat",
+      "Masale bhaat",
+      "Palak dal",
+      "Batata bhaji"
+    ],
+    "slots": [
+      "12:00–12:30 pm",
+      "7:00–7:30 pm"
+    ]
+  },
+  {
+    "id": "simran",
+    "name": "Simran’s Rasoi",
+    "cuisine": "Punjabi",
+    "cook": "Simran",
+    "area": "Aundh",
+    "price": 110,
+    "rating": 4.8,
+    "veg": true,
+    "image": "images/simran.webp",
+    "menu": [
+      "Chole & phulka",
+      "Rajma chawal",
+      "Palak paneer",
+      "Kadhi pakora",
+      "Dal makhani",
+      "Aloo gobi",
+      "Matar paneer"
+    ],
+    "slots": [
+      "12:30–1:00 pm",
+      "7:30–8:00 pm"
+    ]
+  },
+  {
+    "id": "meena",
+    "name": "Meena’s Idli House",
+    "cuisine": "Tamil",
+    "cook": "Meena",
+    "area": "Baner",
+    "price": 90,
+    "rating": 4.8,
+    "veg": true,
+    "image": "images/meena.webp",
+    "menu": [
+      "Idli & sambar",
+      "Lemon rice",
+      "Pongal & chutney",
+      "Curd rice",
+      "Tomato rasam",
+      "Vegetable kurma",
+      "Tamarind rice"
+    ],
+    "slots": [
+      "12:00–12:30 pm",
+      "7:00–7:30 pm"
+    ]
+  },
+  {
+    "id": "mita",
+    "name": "Mita’s Henshel",
+    "cuisine": "Bengali",
+    "cook": "Mita",
+    "area": "Wakad",
+    "price": 135,
+    "rating": 4.9,
+    "veg": false,
+    "image": "images/mita.webp",
+    "menu": [
+      "Mustard fish & rice",
+      "Moong dal",
+      "Chicken kosha",
+      "Aloo posto",
+      "Fish paturi",
+      "Khichuri",
+      "Egg curry"
+    ],
+    "slots": [
+      "12:30–1:00 pm",
+      "7:30–8:00 pm"
+    ]
+  },
+  {
+    "id": "hetal",
+    "name": "Hetal’s Thali",
+    "cuisine": "Gujarati",
+    "cook": "Hetal",
+    "area": "Pashan",
+    "price": 95,
+    "rating": 4.7,
+    "veg": true,
+    "image": "images/hetal.webp",
+    "menu": [
+      "Khaman & dal",
+      "Thepla & shaak",
+      "Sev tameta",
+      "Gujarati kadhi",
+      "Undhiyu",
+      "Handvo",
+      "Khichdi & chaas"
+    ],
+    "slots": [
+      "12:00–12:30 pm",
+      "7:00–7:30 pm"
+    ]
+  },
+  {
+    "id": "anu",
+    "name": "Anu’s Malabar Table",
+    "cuisine": "Kerala",
+    "cook": "Anu",
+    "area": "Bavdhan",
+    "price": 140,
+    "rating": 4.9,
+    "veg": false,
+    "image": "images/anu.webp",
+    "menu": [
+      "Appam & chicken stew",
+      "Avial & rice",
+      "Fish moilee",
+      "Kadala curry",
+      "Pepper chicken",
+      "Beetroot thoran",
+      "Egg roast"
+    ],
+    "slots": [
+      "12:30–1:00 pm",
+      "7:30–8:00 pm"
+    ]
+  },
+  {
+    "id": "zoya",
+    "name": "Zoya’s Dum Kitchen",
+    "cuisine": "Hyderabadi",
+    "cook": "Zoya",
+    "area": "Hadapsar",
+    "price": 145,
+    "rating": 4.8,
+    "veg": false,
+    "image": "images/zoya.webp",
+    "menu": [
+      "Chicken dum biryani",
+      "Khatti dal",
+      "Bagara rice",
+      "Egg masala",
+      "Chicken korma",
+      "Mirchi ka salan",
+      "Keema pulao"
+    ],
+    "slots": [
+      "12:00–12:30 pm",
+      "7:00–7:30 pm"
+    ]
+  },
+  {
+    "id": "ines",
+    "name": "Ines’s Goan Kitchen",
+    "cuisine": "Goan",
+    "cook": "Ines",
+    "area": "Camp",
+    "price": 150,
+    "rating": 4.7,
+    "veg": false,
+    "image": "images/ines.webp",
+    "menu": [
+      "Fish curry & rice",
+      "Chana ros",
+      "Chicken xacuti",
+      "Pumpkin bhaji",
+      "Prawn pulao",
+      "Egg curry",
+      "Vegetable caldine"
+    ],
+    "slots": [
+      "12:30–1:00 pm",
+      "7:30–8:00 pm"
+    ]
+  },
+  {
+    "id": "gita",
+    "name": "Gita’s Marwar Meals",
+    "cuisine": "Rajasthani",
+    "cook": "Gita",
+    "area": "Kharadi",
+    "price": 105,
+    "rating": 4.8,
+    "veg": true,
+    "image": "images/gita.webp",
+    "menu": [
+      "Dal baati",
+      "Gatte ki sabzi",
+      "Bajra roti",
+      "Papad ki sabzi",
+      "Panchmel dal",
+      "Ker sangri",
+      "Besan kadhi"
+    ],
+    "slots": [
+      "12:00–12:30 pm",
+      "7:00–7:30 pm"
+    ]
+  },
+  {
+    "id": "veena",
+    "name": "Veena’s Oota",
+    "cuisine": "Karnataka",
+    "cook": "Veena",
+    "area": "Karve Nagar",
+    "price": 95,
+    "rating": 4.7,
+    "veg": true,
+    "image": "images/veena.webp",
+    "menu": [
+      "Bisi bele bath",
+      "Akki rotti",
+      "Lemon rice",
+      "Soppu saaru",
+      "Vegetable palya",
+      "Ragi mudde",
+      "Puliyogare"
+    ],
+    "slots": [
+      "12:30–1:00 pm",
+      "7:30–8:00 pm"
+    ]
+  },
+  {
+    "id": "lila",
+    "name": "Lila’s Dalma Pot",
+    "cuisine": "Odia",
+    "cook": "Lila",
+    "area": "Viman Nagar",
+    "price": 100,
+    "rating": 4.8,
+    "veg": true,
+    "image": "images/lila.webp",
+    "menu": [
+      "Dalma & rice",
+      "Santula",
+      "Ghanta tarkari",
+      "Besara",
+      "Jeera pakhala",
+      "Aloo bharta",
+      "Moong khichdi"
+    ],
+    "slots": [
+      "12:00–12:30 pm",
+      "7:00–7:30 pm"
+    ]
+  },
+  {
+    "id": "neelam",
+    "name": "Neelam’s Valley Kitchen",
+    "cuisine": "Kashmiri",
+    "cook": "Neelam",
+    "area": "Balewadi",
+    "price": 125,
+    "rating": 4.9,
+    "veg": true,
+    "image": "images/neelam.webp",
+    "menu": [
+      "Rajma & rice",
+      "Dum aloo",
+      "Nadru yakhni",
+      "Haak saag",
+      "Chaman kaliya",
+      "Mooli ki sabzi",
+      "Turnip curry"
+    ],
+    "slots": [
+      "12:30–1:00 pm",
+      "7:30–8:00 pm"
+    ]
+  }
+]
