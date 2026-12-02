@@ -2,6 +2,7 @@ package com.nachiket.tiffin
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -19,7 +20,9 @@ import androidx.lifecycle.ViewModelProvider
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // This app deliberately uses a light paper surface in both system themes.
+        val lightBars = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.DKGRAY)
+        enableEdgeToEdge(statusBarStyle = lightBars, navigationBarStyle = lightBars)
         val vm = ViewModelProvider(this)[KitchenViewModel::class.java]
         setContent {
             MaterialTheme(colorScheme = lightColorScheme(primary = Leaf, background = Paper, surface = Paper, onSurface = Ink)) {
