@@ -84,13 +84,16 @@ Next, in order: (1) integrate verified Play Billing, (2) restore purchases on re
 
 ## Task 4 · AI use
 
-Codex generated essentially all new application and test code, with Android Studio providing the starter project. The kitchen photos were AI-generated for this demo. Nachiket selected the local asset approach, supplied the product assumptions and chose the physical test device.
+I used Codex for essentially all the new Kotlin and test code. Android Studio supplied the starter project, and image generation supplied the food photos. I chose the local catalog, provided the paywall reference, and asked for the purchase flow to be tested on my Realme.
 
-The execution prompt, verbatim:
+**My most useful prompt**, verbatim:
 
 > Go ahead and build Tiffin as planned, install it on my Realme over USB, and test everything end to end, including the third-launch paywall and purchase persistence.
 
-An actual mistake appeared in the first Realme screenshot: the app used a light background, but the system followed its dark-mode preference and drew pale status icons. Inspection of the device screenshot exposed the low contrast. The Activity now requests dark system-bar icons for its light surface.
+**A bug the device test caught.** On the redesigned screen, Logcat recorded a paywall impression, but the phone was already back on the kitchen detail. A Compose test also failed to find the Close button. In the drawing code, the dismiss callback shared the name `close` with `Path.close()`. Drawing the background called the dismiss callback. Renaming the callback to `onDismiss` fixed it. The test then passed on the Realme, and the recording shows the offer staying open until dismissal or purchase.
 
-No feature in this checkout is attributed to hand-written candidate code. The candidate’s own scope decisions and clarification to the reviewer are reflected above.
+**What I wrote myself.** My contribution here was a design instruction. I let Codex implement the Kotlin. When the design still included Base64, I wrote:
 
+> use the images from assets folder, no base64 as no db is required and evrything is local
+
+That choice is visible in the APK: the catalog holds relative filenames, and each kitchen photo is a bundled WebP. It removed the database and image-encoding work from the assignment.
